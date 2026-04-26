@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/layui/css/layui.css"/>
+    <script src="/static/fsLayui/plugins/jquery/jquery.min.js"></script>
+</head>
+<body style="height: 300px;">
+    <fieldset class="layui-elem-field layui-field-title" style="margin-top: 20px;">
+        <legend>User Registration</legend>
+    </fieldset>
+    <form class="layui-form" action="/user/register" method="post" style="text-align: center;">
+        <div class="layui-form-item" style="margin-bottom: 5px;">
+            <label class="layui-form-label">User Name</label>
+            <div class="layui-input-inline">
+                <input type="text" name="userName" required="true" placeholder="Please enter username" lay-verify="userName" autocomplete="off" class="layui-input" style="width: 280px;"/>
+            </div>
+        </div>
+        <div class="layui-form-item" style="margin-bottom: 5px;">
+            <label class="layui-form-label">Password</label>
+            <div class="layui-input-inline">
+                <input type="password" name="password" required="true" placeholder="Please enter password" lay-verify="password" autocomplete="off" class="layui-input" style="width: 280px;"/>
+            </div>
+        </div>
+        <div class="layui-form-item" style="margin-bottom: 5px;">
+            <label class="layui-form-label">Nickname</label>
+            <div class="layui-input-inline">
+                <input type="text" name="nickname" required="true" placeholder="Please enter nickname" lay-verify="nickname" autocomplete="off" class="layui-input" style="width: 280px;"/>
+            </div>
+        </div>
+        <div class="layui-form-item" style="margin-bottom: 5px;">
+            <label class="layui-form-label">Email</label>
+            <div class="layui-input-inline">
+                <input type="text" name="email" required="true" placeholder="Please enter email (for password recovery)" autocomplete="off" class="layui-input" style="width: 280px;"/>
+            </div>
+        </div>
+        <div class="layui-form-item" style="margin-bottom: 5px;text-align: left;">
+            <label class="layui-form-label">Sex</label>
+                <input type="radio" name="sex" value="Male" title="Male" checked>
+                <input type="radio" name="sex" value="Female" title="Female">
+        </div>
+        <div class="layui-form-item" style="margin-top: 15px;text-align: center;">
+            <button class="layui-btn layui-btn-normal layui-btn-radius" lay-submit="" lay-filter="checkForm" style="width: 300px;">Register</button>
+        </div>
+    </form>
+
+    <script src="/static/layui/layui.js"></script>
+    <script src="/static/layui/layui.all.js"></script>
+    <script>
+        layui.form.verify({
+            userName: [
+                /^[\S]{5,15}$/
+                ,"Username must be 5 to 15 characters and cannot contain spaces"
+            ],
+            password: [
+                /^[\S]{6,18}$/
+                ,"Password must be 6 to 18 characters and cannot contain spaces"
+            ],
+            nickname: [
+                /^[\S]{1,10}$/
+                ,"Nickname must be 1 to 10 characters and cannot contain spaces"
+            ]
+        });
+
+        layui.use('form',function () {
+            var form = layui.form;
+            // Listen for submission
+            form.on('submit(checkForm)',function (data) {
+                var url = "/user/register";
+                var data = $("form").serializeArray();
+                $.ajax({
+                    type:"POST",
+                    url: url,
+                    data: data,
+                    success: function (res) {
+                        if(res.success){
+                            layer.msg('Registration successful!',{
+                                icon: 1,
+                                time: 1000
+                            },function () {
+                                // First get the index of the current iframe layer
+                                var index = parent.layer.getFrameIndex(window.name);
+                                parent.location.reload();
+                                // Then close
+                                parent.layer.close(index);
+                            });
+                        }else{
+                            layer.msg(res.errorInfo);
+                        }
+                    },
+                    error: function (data) {
+                        layer.msg("Network error!");
+                    }
+                });
+                return false;
+            });
+        });
+
+    </script>
+
+</body>
+</html>

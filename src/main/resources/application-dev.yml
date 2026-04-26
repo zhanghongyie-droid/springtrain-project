@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/code?characterEncoding=utf8&serverTimezone=UTC&useUnicode=true
+    username: root
+    password: 123456
+  thymeleaf:
+    cache: false
+  redis:
+    host: 192.168.171.15
+    port: 6379
+    password: root
+    timeout: 5000ms
+    jedis:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+imgFilePath: D:/springmeng/code/src/main/resources/static/static/img/
+lucenePath: D:/springmeng/code/lucene/

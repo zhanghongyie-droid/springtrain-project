@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Earn points by publishing resources--Share-Class Resource Sharing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Knowledge sharing, university course learning tutorials, online course download website, a sharing website that every university student knows" />
+    <meta name="keywords" content="Online courses, University study, Resource sharing" />
+    <link rel="shortcut icon" href="/static/foreground/images/logomin.png" type="image/x-icon" />
+    <link rel="stylesheet" href="/static/foreground/layui/css/layui.css">
+    <link rel="stylesheet" href="/static/foreground/css/global.css">
+
+</head>
+<body>
+
+<div th:replace="common/header::#h"></div>
+
+<div class="layui-container fly-marginTop">
+    <div class="fly-panel" pad20 style="padding-top: 5px;">
+        <!--<div class="fly-none">No Permission</div>-->
+        <div class="layui-form layui-form-pane">
+            <div class="layui-tab layui-tab-brief" lay-filter="user">
+                <ul class="layui-tab-title">
+                    <li class="layui-this">Earn points by publishing resources</li>
+                </ul>
+                <div class="layui-form layui-tab-content" id="LAY_ucm" style="padding: 20px 0;">
+                    <div class="layui-tab-item layui-show">
+                        <h3>Process of publishing resources;</h3><br><br>
+                        <p>&nbsp;&nbsp;1. Register as a user of the Resource Sharing Network</p><br>
+                        <p>&nbsp;&nbsp;2. After logging in, click on the avatar in the upper right corner, click on <span style="color: red">"My Home Page"</span> or <span style="color: red">"Resource Management"</span> then click on  <span style="color: red">"Publish Resources"</span>。 </p><br>
+                        <p>&nbsp;&nbsp;3. Publish valuable resources, set points, and after the administrator's review is passed, it can be displayed on the front-end interface. </p><br>
+                        <p>&nbsp;&nbsp;4. When other users download the resources you provide, your account will automatically get the corresponding points. </p><br><br>
+                        <h3 style="color: red">Precautions:</h3><br>
+                        <p style="color: red;margin-left: 20px">Publish valuable resources, strictly follow the posting norms, the rate of post review approval is relatively high.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="common/footer.html::#f"></div>
+
+<script src="/static/js/jquery-1.8.3.min.js"></script>
+<script src="/static/foreground/layui/layui.all.js"></script>
+<script src="/static/js/index.js"></script>
+
+</body>
+</html>

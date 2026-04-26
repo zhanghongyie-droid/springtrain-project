@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bind Username and Email</title>
+    <link rel="stylesheet" href="/static/layui/css/layui.css"/>
+    <script src="/static/fsLayui/plugins/jquery/jquery.min.js"></script>
+</head>
+<body style="height: 300px;">
+<fieldset class="layui-elem-field layui-field-title" style="margin-top: 20px;">
+    <legend>Please enter username and email for the first login</legend>
+</fieldset>
+<form class="layui-form" action="/user/bindEmail" method="post" style="text-align: center;">
+    <div class="layui-form-item" style="margin-bottom: 5px;">
+        <label class="layui-form-label">User&nbsp;&nbsp;Name</label>
+        <div class="layui-input-inline">
+            <input type="text" name="userName" required="true" placeholder="Please enter username (for normal login)" lay-verify="userName" autocomplete="off" class="layui-input" style="width: 280px;"/>
+        </div>
+    </div>
+
+    <div class="layui-form-item" style="margin-bottom: 5px;">
+        <label class="layui-form-label">Email</label>
+        <div class="layui-input-inline">
+            <input type="text" name="email" required="true" placeholder="Please enter email (for password recovery)" autocomplete="off" class="layui-input" style="width: 280px;"/>
+        </div>
+    </div>
+    <div class="layui-form-item" style="margin-top: 15px;text-align: center;">
+        <button class="layui-btn layui-btn-normal layui-btn-radius" lay-submit="" lay-filter="checkForm" style="width: 300px;">Confirm Binding</button>
+    </div>
+
+    <a style="color:red;">The initial password for normal login is: 123456 (modify as soon as possible)</a><br/>
+    <a style="color:red;">If you already have an account, please bind it in the user center after logging in.</a>
+</form>
+
+<script src="/static/layui/layui.js"></script>
+<script src="/static/layui/layui.all.js"></script>
+<script>
+    layui.form.verify({
+        userName: [
+            /^[\S]{5,15}$/
+            ,"Username must be 5 to 15 characters and cannot contain spaces"
+        ]
+    });
+
+    layui.use('form',function () {
+        var form = layui.form;
+        // Listen for submission
+        form.on('submit(checkForm)',function (data) {
+            var url = "/user/bindEmail";
+            var data = $("form").serializeArray();
+            $.ajax({
+                type:"POST",
+                url: url,
+                data: data,
+                success: function (res) {
+                    if(res.success){
+                        layer.msg('Binding successful!',{
+                            icon: 1,
+                            time: 1000
+                        },function () {
+                            // First get the index of the current iframe layer
+                            var index = parent.layer.getFrameIndex(window.name);
+                            parent.location.reload();
+                            // Then close
+                            parent.layer.close(index);
+                        });
+                    }else{
+                        layer.msg(res.errorInfo);
+                    }
+                },
+                error: function (data) {
+                    layer.msg("Network error!");
+                }
+            });
+            return false;
+        });
+    });
+
+</script>
+
+</body>
+</html>

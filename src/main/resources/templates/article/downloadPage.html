@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sharing Resource Website</title>
+    <link rel="shortcut icon" href="/static/foreground/images/logomin.png" type="image/x-icon"/>
+    <link rel="stylesheet" href="/static/foreground/layui/css/layui.css"/>
+    <script src="/static/js/jquery-1.8.3.min.js"></script>
+    <script src="/static/layui/layui.js"></script>
+</head>
+<body>
+    <div style="padding: 10px;padding-top: 30px; text-align: center;">
+        Download Address:<a th:href="${article.download}" target="_blank" th:text="${article.download}"></a>
+        <br/>
+        Password:<font color="red" th:text="${article.password}"></font>
+    </div>
+    <div style="text-align: center;margin-top: 40px;color: red;">This resource is shared by netizens, for study and communication only, please do not use it for other purposes! Thank you!</div>
+</body>
+</html>

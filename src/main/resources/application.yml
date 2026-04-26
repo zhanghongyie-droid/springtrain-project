@@ -1,0 +1,20 @@
+server:
+  port: 2222
+  servlet:
+    context-path: /
+
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  jmx:
+    default-domain: CodeDomain
+  jackson:
+    serialization:
+      fail-on-empty-beans: false

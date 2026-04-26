@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="loginHtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Share-Class--Backend Login</title>
+    <link rel="stylesheet" href="/static/layui/css/layui.css" media="all" />
+    <link rel="stylesheet" href="/static/css/login/public.css" media="all" />
+    <link rel="stylesheet" href="/static/css/login/jquery.toast.min.css" media="all" />
+</head>
+<body class="loginBody">
+<form class="layui-form" id="loginform" style="opacity: 0.9;">
+    <div class="login_face" style="text-align: center">
+        <img src="/static/img/tou.jpg"
+             class="userAvatar">
+    </div>
+        <div class="layui-form-item input-item">
+            <label for="userName">Username</label>
+            <input type="text" placeholder="Please enter username" autocomplete="off" id="userName" class="layui-input" name="userName" lay-verify="required" lay-verType="tips">
+        </div>
+        <div class="layui-form-item input-item">
+            <label for="password">Password</label> <input type="password" lay-verType="tips" name="password" placeholder="Please enter password" autocomplete="off" id="password" class="layui-input" lay-verify="required">
+        </div>
+        <div class="layui-form-item">
+            <button class="layui-btn layui-block" id="btn"
+                    lay-filter="login" lay-submit>Login</button>
+        </div>
+</form>
+
+<script type="text/javascript" src="/static/js/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" src="/static/layui/layui.js"></script>
+<script type="text/javascript" src="/static/js/login/jquery.toast.min.js"></script>
+<script type="text/javascript" src="/static/js/login/alert.js"></script>
+<script type="text/javascript" src="/static/js/login/v2.js"></script>
+<script type="text/javascript">
+
+    layui.use(['form','layer','jquery'],function(){
+        var form = layui.form,
+            layer = parent.layer === undefined ? layui.layer : top.layer;
+        // Login button
+        form.on("submit(login)",function(data){
+            var _this = $(data.elem);
+            _this.text("Logging in...").attr("disabled","disabled").addClass("layui-btn-disabled");
+            $.ajax({
+                url:"/user/login",
+                type:'post',
+                dataType:'json'
+                ,data:$("form").serializeArray()
+                ,success:function(res){
+                    if(res.success){
+                        toast('Login successful','Success',0);
+                        setTimeout(function(){
+                            window.location.href = "/toAdminUserCenterPage";
+                        },1000);
+                    }else{
+                        $("#btn").text("Login").removeClass('layui-btn-disabled').removeAttr('disabled');
+                        toast(res.errorInfo,'Login failed',1);
+                    }
+                }
+                ,error:function(data){
+                    $("#btn").text("Login").removeClass('layui-btn-disabled').removeAttr('disabled');
+                    toast('Connection timed out, please try again later!','Network timeout',1);
+                }
+            });
+            return false;
+        });
+        //表单输入效果
+        $(".loginBody .input-item").click(function(e){
+            e.stopPropagation();
+            $(this).addClass("layui-input-focus").find(".layui-input").focus();
+        });
+        $(".loginBody .layui-form-item .layui-input").focus(function(){
+            $(this).parent().addClass("layui-input-focus");
+        });
+        $(".loginBody .layui-form-item .layui-input").blur(function(){
+            $(this).parent().removeClass("layui-input-focus");
+            if($(this).val() != ''){
+                $(this).parent().addClass("layui-input-active");
+            }else{
+                $(this).parent().removeClass("layui-input-active");
+            }
+        })
+    });
+</script>
+<script type="text/javascript" src="/static/js/login/bg.js"></script>
+</body>
+</html>

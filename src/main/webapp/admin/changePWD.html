@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+ <head>
+  <meta charset="UTF-8"></meta>
+  <title>Change Password Interface</title>
+  <link rel="stylesheet" href="/static/layui/css/layui.css"></link>
+  <script type="text/javascript" src="/static/fsLayui/plugins/jquery/jquery.min.js"></script>
+ </head>
+<body style="height: 300px;">
+<fieldset class="layui-elem-field layui-field-title" style="margin-top: 20px;">
+  <legend>Change Password</legend>
+</fieldset>
+
+	<form class="layui-form" action="/admin/user/modifyPassword" method="post" style="text-align: center;">
+		<div class="layui-form-item" style="margin-bottom: 5px;">
+			<label class="layui-form-label">Old Password</label>
+			<div class="layui-input-inline">
+				<input type="password" name="oldPassword" required=""
+					lay-verify="pass" placeholder="Please enter old password" autocomplete="off"
+					class="layui-input" style="width: 280px;" />
+			</div>
+		</div>
+		
+		<div class="layui-form-item" style="margin-bottom: 5px;">
+			<label class="layui-form-label">New Password</label>
+			<div class="layui-input-inline">
+				<input type="password" name="newPassword" required=""
+					lay-verify="pass" placeholder="Please enter new password" autocomplete="off"
+					class="layui-input" style="width: 280px;" />
+			</div>
+		</div>
+		
+		 <div class="layui-form-item" style="text-align: center;margin-top: 15px;">
+			<button class="layui-btn layui-btn-normal layui-btn-radius" lay-submit="" lay-filter="checkForm" style="width: 300px;">Modify</button>
+		</div>
+</form>
+    <!-- layui.js -->
+    <script src="/static/layui/layui.js"></script>
+      <script src="/static/layui/layui.all.js"></script>
+<script type="text/javascript">
+
+		layui.form.verify({
+		  //我们既支持上述函数式的方式，也支持下述数组的形式
+		  //数组的两个值分别代表：[正则匹配、匹配不符时的提示文字]
+		  pass: [
+		    /^[\S]{6,18}$/
+		    ,'Password must be 6 to 18 digits and cannot contain spaces'
+		  ] 
+		});      
+	
+		layui.use('form', function() {
+			var form = layui.form;
+	
+			//监听提交
+			form.on('submit(checkForm)', function(data) {
+				//layer.msg(JSON.stringify(data.field));
+				 var url = '/admin/user/modifyPassword';
+			        var data = $('form').serializeArray();
+			        $.ajax({
+			            type: "POST",
+			            url: url,
+			            data: data,
+			            success: function (res) {
+			                if(res.success){
+			                	layer.msg('Password changed successfully, it will take effect the next time you log in!', {
+			                		  icon: 1,
+			                		  time: 1000 //2秒关闭（如果不配置，默认是3秒）
+			                		}, function(){
+			                		  //do something
+					                	var index = parent.layer.getFrameIndex(window.name); //先得到当前iframe层的索引
+					            		//parent.location.reload();
+					            		parent.layer.close(index); //再执行关闭 
+			                		});  
+			                }
+			                else{
+			                	layer.msg(res.errorInfo);
+			                }
+			            },
+			            error: function(data) {
+			            	layer.msg("Network error");
+			            }
+			        });
+				return false;
+			});
+		});
+		
+</script>
+	
+</body>
+</html>
